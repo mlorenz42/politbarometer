@@ -1,5 +1,5 @@
 {
-  "stand": "2026-11-20",
+  "stand": "2026-11-23",
   "fenster_tage": 730,
   "schwelle": 45.0,
   "laender": [
@@ -191,6 +191,23 @@
       "vor_naechster_wahl": false
     },
     {
+      "slug": "berlin",
+      "name": "Berlin",
+      "stand": "2026-10-08",
+      "afd_aktuell": 17.0,
+      "afd_trend_jahr": 3.23,
+      "fuehrend": "lin",
+      "fuehrend_label": "LINKE",
+      "fuehrend_aktuell": 22.2,
+      "bereits_fuehrend": false,
+      "stark_datum": null,
+      "mehrheit_datum": "2035-01",
+      "naechste_wahl": "Herbst 2031",
+      "naechste_wahl_exakt": false,
+      "naechste_wahl_monat": "2031-10",
+      "vor_naechster_wahl": false
+    },
+    {
       "slug": "baden-wuerttemberg",
       "name": "Baden-Württemberg",
       "stand": "2026-10-15",
@@ -205,23 +222,6 @@
       "naechste_wahl": "Frühjahr 2031",
       "naechste_wahl_exakt": false,
       "naechste_wahl_monat": "2031-04",
-      "vor_naechster_wahl": false
-    },
-    {
-      "slug": "berlin",
-      "name": "Berlin",
-      "stand": "2026-10-08",
-      "afd_aktuell": 17.0,
-      "afd_trend_jahr": 2.55,
-      "fuehrend": "lin",
-      "fuehrend_label": "LINKE",
-      "fuehrend_aktuell": 22.2,
-      "bereits_fuehrend": false,
-      "stark_datum": null,
-      "mehrheit_datum": "2037-05",
-      "naechste_wahl": "Herbst 2031",
-      "naechste_wahl_exakt": false,
-      "naechste_wahl_monat": "2031-10",
       "vor_naechster_wahl": false
     },
     {
