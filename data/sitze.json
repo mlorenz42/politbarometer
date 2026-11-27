@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-23",
+ "stand": "2026-11-27",
  "bund": {
   "quelle": "https://de.wikipedia.org/wiki/Deutscher_Bundestag",
   "gesamt": 630,
@@ -67,8 +67,8 @@
    },
    "reihenfolge": ["lin", "x-sonst", "spd", "gru", "cdu", "afd"],
    "sitze": {
-    "lin": 44,
-    "x-sonst": 1,
+    "lin": 43,
+    "x-sonst": 2,
     "gru": 25,
     "spd": 21,
     "cdu": 33,
