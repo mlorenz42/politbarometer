@@ -372,6 +372,7 @@
       if (cs.stroke && cs.stroke !== "none") {
         ce.setAttribute("stroke", cs.stroke); ce.setAttribute("stroke-width", cs.strokeWidth);
         ce.setAttribute("stroke-linejoin", cs.strokeLinejoin); ce.setAttribute("paint-order", cs.paintOrder);
+        if (cs.strokeDasharray && cs.strokeDasharray !== "none") ce.setAttribute("stroke-dasharray", cs.strokeDasharray);
       }
       if (ce.tagName === "text" || ce.tagName === "tspan") { ce.setAttribute("font-size", cs.fontSize); ce.setAttribute("font-weight", cs.fontWeight); }
       // Das style-Attribut enthält noch var(--…)-Referenzen, die ein eigenständiges SVG nicht auflösen
