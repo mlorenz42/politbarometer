@@ -24,6 +24,7 @@ jobs:
       landtage: ${{ steps.landtage.outcome }}
       landesregierungen: ${{ steps.landesregierungen.outcome }}
       sitze: ${{ steps.sitze.outcome }}
+      institute: ${{ steps.institute.outcome }}
     steps:
       - uses: actions/checkout@v7
 
@@ -33,6 +34,11 @@ jobs:
 
       - name: Politbarometer von wahlrecht.de abrufen
         run: python scripts/update_data.py
+
+      - name: Umfragen anderer Institute von wahlrecht.de abrufen
+        id: institute
+        continue-on-error: true
+        run: python scripts/update_bundestag_institute.py
 
       # Die folgenden drei Schritte dürfen fehlschlagen (Quelle umgebaut, Quellen widersprechen sich,
       # neue Partei, ...). Dann bleiben die bisherigen Daten stehen, alles andere wird trotzdem
@@ -76,7 +82,7 @@ jobs:
 
   daten-fehler:
     needs: build
-    if: needs.build.outputs.regierung == 'failure' || needs.build.outputs.landtage == 'failure' || needs.build.outputs.landesregierungen == 'failure' || needs.build.outputs.sitze == 'failure'
+    if: needs.build.outputs.regierung == 'failure' || needs.build.outputs.landtage == 'failure' || needs.build.outputs.landesregierungen == 'failure' || needs.build.outputs.sitze == 'failure' || needs.build.outputs.institute == 'failure'
     runs-on: ubuntu-latest
     steps:
       - env:
@@ -84,6 +90,7 @@ jobs:
           LANDTAGE: ${{ needs.build.outputs.landtage }}
           LANDESREGIERUNGEN: ${{ needs.build.outputs.landesregierungen }}
           SITZE: ${{ needs.build.outputs.sitze }}
+          INSTITUTE: ${{ needs.build.outputs.institute }}
         run: |
-          echo "::error::Nicht alle Daten konnten aktualisiert werden (Bundesregierung: $REGIERUNG, Landtagsumfragen: $LANDTAGE, Landesregierungen: $LANDESREGIERUNGEN, Sitzverteilung: $SITZE). Details stehen in den Schritten des Jobs 'build'. Veröffentlicht wurde mit den zuletzt gültigen Daten."
+          echo "::error::Nicht alle Daten konnten aktualisiert werden (Bundesregierung: $REGIERUNG, Landtagsumfragen: $LANDTAGE, Landesregierungen: $LANDESREGIERUNGEN, Sitzverteilung: $SITZE, andere Institute: $INSTITUTE). Details stehen in den Schritten des Jobs 'build'. Veröffentlicht wurde mit den zuletzt gültigen Daten."
           exit 1

@@ -58,6 +58,7 @@
       </div>
     </div>
     <div class="legend" id="legend" role="group" aria-label="Parteien ein- oder ausblenden"></div>
+    <div class="legend" id="instsel" role="group" aria-label="Weitere Umfrageinstitute zusätzlich einblenden"></div>
     <div id="chartview">
       <div class="chart" id="chart" tabindex="0" role="group" aria-label="Liniendiagramm der Umfragewerte. Mit den Pfeiltasten ein Datum wählen. Alle Werte stehen auch in der Tabellenansicht."></div>
     </div>
@@ -72,7 +73,7 @@
   </section>
 
   <footer>
-    <p>Umfragedaten: <a href="https://www.wahlrecht.de/umfragen/politbarometer.htm" target="_blank" rel="noopener">wahlrecht.de – Politbarometer</a> (Forschungsgruppe Wahlen), Stand der Daten: <span id="f-data"></span>. Angegeben ist das Veröffentlichungsdatum der Umfrage.</p>
+    <p>Umfragedaten: <a href="https://www.wahlrecht.de/umfragen/politbarometer.htm" target="_blank" rel="noopener">wahlrecht.de – Politbarometer</a> (Forschungsgruppe Wahlen), Stand der Daten: <span id="f-data"></span>. Angegeben ist das Veröffentlichungsdatum der Umfrage. Weitere Institute lassen sich oberhalb des Diagramms zuschalten, Quelle jeweils die jeweilige Institutsseite bei <a href="https://www.wahlrecht.de/umfragen/" target="_blank" rel="noopener">wahlrecht.de/umfragen</a>.</p>
     <p>Regierungsangaben: <a id="f-gov-link" href="https://de.wikipedia.org/wiki/Liste_der_deutschen_Bundesregierungen" target="_blank" rel="noopener">Wikipedia – Liste der deutschen Bundesregierungen</a> und die Artikel der einzelnen Kabinette, zuletzt abgeglichen am <span id="f-gov"></span>.</p>
     <p>Quellcode und Daten: <a href="https://github.com/mlorenz42/politbarometer" target="_blank" rel="noopener">github.com/mlorenz42/politbarometer</a></p>
   </footer>
@@ -82,15 +83,22 @@
 (function () {
   "use strict";
   /*COMMON_JS*/
-  // Spalten: Datum, Wahl(1=Bundestagswahl-Ergebnis), CDU/CSU, SPD, GRÜNE, FDP, LINKE, AfD, BSW, Befragte, Zeitraum
+  // Spalten: Datum, Wahl(1=Bundestagswahl-Ergebnis), Institut-Index, CDU/CSU, SPD, GRÜNE, FDP, LINKE, AfD, BSW, Befragte, Zeitraum
   var RAW = /*DATA*/[];
+  var INSTS = /*INSTS*/[];
+  var MAIN_INST = "Forschungsgruppe Wahlen"; // seit jeher einzige Quelle, bleibt die Voreinstellung
   var P = [
     { k: "cdu", n: "CDU/CSU", c: 2 }, { k: "spd", n: "SPD", c: 3 }, { k: "gru", n: "GRÜNE", c: 4 },
     { k: "fdp", n: "FDP", c: 5 }, { k: "lin", n: "LINKE", c: 6 }, { k: "afd", n: "AfD", c: 7 }, { k: "bsw", n: "BSW", c: 8 }
   ];
   var PBY = {}; P.forEach(function (p) { PBY[p.k] = p; });
-  var DATA = RAW.map(function (r) { return { t: ts(r[0]), el: r[1] === 1, v: r.slice(2, 9), n: r[9], per: r[10] }; });
+  var DATA = RAW.map(function (r) { return { t: ts(r[0]), el: r[1] === 1, inst: INSTS[r[2]], v: r.slice(3, 10), n: r[10], per: r[11] }; });
   var TMAX = DATA[DATA.length - 1].t;
+  var OTHER_INSTS = INSTS.filter(function (i) { return i !== MAIN_INST; }).sort(function (a, b) {
+    var ca = 0, cb = 0;
+    DATA.forEach(function (d) { if (d.inst === a) ca++; if (d.inst === b) cb++; });
+    return cb - ca;
+  });
 
   var OPEN_END = "2100-01-01"; // laufende Amtszeit (in der JSON: to = null)
   var GOV = /*GOV*/{};
@@ -112,7 +120,7 @@
   var RANGES = [{ id: "all", label: "Alles" }].concat(YEAR_STEPS.filter(function (y) { return y % 10 === 0 && y >= FIRST_YEAR + 5; })
     .map(function (y) { return { id: "y" + y, label: "Seit " + y }; }));
   var KINDS = [{ id: "all", label: "Alle" }, { id: "poll", label: "Nur Umfragen" }, { id: "election", label: "Nur Wahlergebnisse" }];
-  var state = { range: "all", kind: "all", view: "chart", on: {}, active: null, strip: null };
+  var state = { range: "all", kind: "all", view: "chart", on: {}, insts: {}, active: null, strip: null };
   var CHANCELLORS = []; // aufeinanderfolgende Kabinette desselben Kanzlers
   G.forEach(function (g, i) {
     var last = CHANCELLORS[CHANCELLORS.length - 1];
@@ -123,6 +131,19 @@
   function govAt(t) { for (var i = G.length - 1; i >= 0; i--) if (t >= G[i].f) return G[i]; return G[0]; }
   function phaseAt(g, t) { for (var i = g.ph.length - 1; i >= 0; i--) if (t >= g.ph[i].f) return g.ph[i]; return g.ph[0]; }
   function coalText(co) { return co.map(function (k) { return PBY[k].n; }).join(" + "); }
+
+  // Forschungsgruppe Wahlen ist immer dabei (die seit jeher gezeigte Hauptreihe, nicht abwählbar);
+  // weitere Institute lassen sich zusätzlich dazuschalten, s. buildInstToggle().
+  function instSelected(name) { return name === MAIN_INST || !!state.insts[name]; }
+  function multiInst() { return OTHER_INSTS.some(function (n) { return state.insts[n]; }); }
+  // Oberes Ende des Datenbereichs: nur unter den gerade ausgewählten Instituten, nicht global über
+  // alle - sonst würde die Standardansicht (nur Forschungsgruppe Wahlen) rechts eine Lücke zeigen, weil
+  // andere, abgeschaltete Institute zwischenzeitlich neuer waren.
+  function curTmax() {
+    var m = DATA[0].t;
+    DATA.forEach(function (d) { if (instSelected(d.inst) && d.t > m) m = d.t; });
+    return m;
+  }
 
   // ---------- Steuerung ----------
   function seg(container, items, key) {
@@ -147,23 +168,23 @@
   // Zeitraum: Voreinstellung ("all", "y13", ...), Kabinett ("cab:<Index>"), Kanzlerschaft ("kz:<Index>")
   // oder seit einer Bundestagswahl ("wahl:<Index>")
   function rangeDef() {
-    var m = /^(cab|kz|wahl):(\d+)$/.exec(state.range), first = DATA[0].t;
+    var m = /^(cab|kz|wahl):(\d+)$/.exec(state.range), first = DATA[0].t, tmax = curTmax();
     if (m && m[1] === "wahl" && ELECTIONS[+m[2]] != null) {
       var w = ELECTIONS[+m[2]];
-      return { tmin: w, tmax: TMAX, info: "Seit der Bundestagswahl " + yearOf(w) + " · " + fmt(w) + " – " + fmt(TMAX) };
+      return { tmin: w, tmax: tmax, info: "Seit der Bundestagswahl " + yearOf(w) + " · " + fmt(w) + " – " + fmt(tmax) };
     }
     if (m && m[1] === "cab" && G[+m[2]]) {
       var g = G[+m[2]];
-      return { tmin: Math.max(g.f, first), tmax: Math.min(g.e, TMAX),
+      return { tmin: Math.max(g.f, first), tmax: Math.min(g.e, tmax),
         info: g.cab + " · " + g.title + " " + g.who + " (" + PBY[g.wp].n + ") · " + g.ph.map(function (p) { return coalText(p.co); }).join(" → ") + " · " + fmt(g.f) + " – " + (isOpen(g) ? "heute" : fmt(g.e)) };
     }
     if (m && m[1] === "kz" && CHANCELLORS[+m[2]]) {
       var c = CHANCELLORS[+m[2]], a = G[c.from], b = G[c.to];
-      return { tmin: Math.max(a.f, first), tmax: Math.min(b.e, TMAX),
+      return { tmin: Math.max(a.f, first), tmax: Math.min(b.e, tmax),
         info: c.title + " " + c.who + " (" + PBY[c.wp].n + ") · Kabinette " + a.name + (c.to > c.from ? " bis " + b.name : "") + " · " + fmt(a.f) + " – " + (isOpen(b) ? "heute" : fmt(b.e)) };
     }
     var ym = /^y(\d{4})$/.exec(state.range), from = ts((ym ? ym[1] : FIRST_YEAR) + "-01-01");
-    return { tmin: from, tmax: TMAX, info: fmt(Math.max(from, first)) + " – " + fmt(TMAX) };
+    return { tmin: from, tmax: tmax, info: fmt(Math.max(from, first)) + " – " + fmt(tmax) };
   }
 
   function buildSelect() {
@@ -197,6 +218,8 @@
     else if (m && m[1] === "kz") parts.push("kanzlerschaft=" + encodeURIComponent(CHANCELLORS[+m[2]].who));
     else if (state.range !== "all") parts.push("zeitraum=" + state.range);
     if (state.kind !== "all") parts.push("art=" + (state.kind === "poll" ? "umfragen" : "wahlergebnisse"));
+    var extra = OTHER_INSTS.filter(function (n) { return state.insts[n]; });
+    if (extra.length) parts.push("institute=" + extra.map(encodeURIComponent).join(","));
     return parts.length ? "#" + parts.join("&") : "";
   }
   function writeHash() {
@@ -216,6 +239,11 @@
   }
   function kindFromQuery(q) {
     return q.art === "umfragen" ? "poll" : q.art === "wahlergebnisse" ? "election" : "all";
+  }
+  function instsFromQuery(q) {
+    var out = {};
+    if (q.institute) q.institute.split(",").forEach(function (n) { if (OTHER_INSTS.indexOf(n) >= 0) out[n] = true; });
+    return out;
   }
 
   function setRange(id) {
@@ -297,11 +325,33 @@
     var hu = h("span", "ring", lg); h("i", "hu", hu); h("span", "", hu, "5-%-Hürde");
   }
 
+  // Forschungsgruppe Wahlen ist immer dabei; hier lassen sich weitere Institute zusätzlich einblenden
+  // (dieselben Linien/Punkte, nach Datum einfach mit eingemischt statt als eigene Reihe daneben).
+  function buildInstToggle() {
+    var box = $("instsel");
+    if (!OTHER_INSTS.length) { box.hidden = true; return; }
+    box.textContent = "";
+    h("span", "lbl", box, "Weitere Institute dazuschalten");
+    OTHER_INSTS.forEach(function (name) {
+      var n = 0; DATA.forEach(function (d) { if (d.inst === name) n++; });
+      var b = h("button", "chip", box, name + " ");
+      b.type = "button";
+      h("b", "", b, "(" + n + ")");
+      b.setAttribute("aria-pressed", state.insts[name] ? "true" : "false");
+      b.addEventListener("click", function () {
+        state.insts[name] = !state.insts[name];
+        b.setAttribute("aria-pressed", state.insts[name] ? "true" : "false");
+        state.active = null; state.strip = null;
+        writeHash(); update();
+      });
+    });
+  }
+
   // ---------- Diagramm ----------
   var view = null;
   function rangeRows() {
     var rd = rangeDef();
-    var rows = DATA.filter(function (d) { return d.t >= rd.tmin && d.t <= rd.tmax; });
+    var rows = DATA.filter(function (d) { return d.t >= rd.tmin && d.t <= rd.tmax && instSelected(d.inst); });
     if (state.kind === "poll") return rows.filter(function (d) { return !d.el; });
     if (state.kind === "election") return rows.filter(function (d) { return d.el; });
     return rows;
@@ -478,7 +528,7 @@
     items.sort(function (a, b) { return (b.v == null ? -1 : b.v) - (a.v == null ? -1 : a.v); });
     tip.textContent = ""; tip.hidden = false;
     h("div", "th", tip, fmt(d.t));
-    h("div", "ts", tip, d.el ? "Bundestagswahl – Wahlergebnis" : "Befragte " + fnum(d.n) + (d.per ? " · " + d.per : ""));
+    h("div", "ts", tip, (d.el ? "Bundestagswahl – Wahlergebnis" : (multiInst() ? d.inst + " · " : "") + "Befragte " + fnum(d.n) + (d.per ? " · " + d.per : "")));
     var ul2 = h("ul", "", tip);
     items.forEach(function (it) {
       var li2 = h("li", "p-" + it.p.k, ul2);
@@ -518,15 +568,18 @@
   // ---------- Tabellen ----------
   function drawTable() {
     var box = $("tableview"); box.textContent = "";
+    var showInst = multiInst();
     var wrap = h("div", "tablewrap", box), t = h("table", "", wrap);
     var head = h("tr", "", h("thead", "", t));
     h("th", "", head, "Datum");
+    if (showInst) h("th", "txt", head, "Institut");
     P.forEach(function (p) { var th = h("th", "p-" + p.k, head); h("i", "dot", th); th.appendChild(document.createTextNode(p.n)); });
     h("th", "", head, "Befragte"); h("th", "txt", head, "Zeitraum");
     var tb = h("tbody", "", t);
     rangeRows().slice().reverse().forEach(function (d) {
       var tr = h("tr", d.el ? "elec" : "", tb);
       h("td", "", tr, fmt(d.t));
+      if (showInst) h("td", "txt", tr, d.el ? "" : d.inst);
       d.v.forEach(function (v) { h("td", "num", tr, pct(v)); });
       h("td", "num", tr, d.el ? "" : fnum(d.n));
       h("td", "txt", tr, d.el ? "Bundestagswahl (Ergebnis)" : (d.per || ""));
@@ -614,8 +667,9 @@
   }
 
   buildSelect();
-  buildLegend(); drawGovHero(); drawSeats(); drawGovTable(); drawNote();
   var q0 = parseHash();
+  state.insts = instsFromQuery(q0);
+  buildLegend(); buildInstToggle(); drawGovHero(); drawSeats(); drawGovTable(); drawNote();
   state.kind = kindFromQuery(q0);
   seg($("kinds"), KINDS, "kind");
   setRange(rangeFromQuery(q0));

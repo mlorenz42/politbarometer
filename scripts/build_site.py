@@ -24,20 +24,37 @@ def value(text: str):
     return float(text) if text else None
 
 
-def load_rows() -> list:
+def load_rows() -> tuple:
     with (ROOT / "data" / "politbarometer.csv").open(encoding="utf-8", newline="") as fh:
-        records = list(csv.DictReader(fh))
+        pb_records = list(csv.DictReader(fh))
+    inst_path = ROOT / "data" / "bundestag-institute.csv"
+    other_records = []
+    if inst_path.exists():
+        with inst_path.open(encoding="utf-8", newline="") as fh:
+            other_records = list(csv.DictReader(fh))
+
+    # "Forschungsgruppe Wahlen" immer an Index 0 - das ist die seit jeher gezeigte Standardquelle (die
+    # Chart-Vorbelegung im Template setzt genau diesen Namen, nicht den Index, als einzig aktive Quelle).
+    insts = ["Forschungsgruppe Wahlen"] + sorted({r["institut"] for r in other_records})
     rows = []
-    for r in records:
+    for r in pb_records:
         if r["date"] < FIRST_DATE:
             continue
         rows.append(
-            [r["date"], int(r["election"])]
+            [r["date"], int(r["election"]), 0]
             + [value(r[p]) for p in PARTIES]
             + [int(r["n"]) if r["n"] else None, r["period"] or None]
         )
-    rows.sort(key=lambda x: (x[0], x[1]))
-    return rows
+    for r in other_records:
+        if r["date"] < FIRST_DATE:
+            continue
+        rows.append(
+            [r["date"], 0, insts.index(r["institut"])]
+            + [value(r[p]) for p in PARTIES]
+            + [int(r["n"]) if r["n"] else None, r["period"] or None]
+        )
+    rows.sort(key=lambda x: (x[0], x[1], x[2]))
+    return rows, insts
 
 
 def embed(obj) -> str:
@@ -302,19 +319,20 @@ def build_prognose() -> int:
 
 
 def main() -> int:
-    rows = load_rows()
+    rows, insts = load_rows()
     if len(rows) < 400:
         print("Nur %d Umfragezeilen, das sieht nicht plausibel aus." % len(rows), file=sys.stderr)
         return 1
     gov = json.loads((ROOT / "data" / "regierungen.json").read_text(encoding="utf-8"))
     sitze = load_sitze()
     template = (ROOT / "src" / "template.html").read_text(encoding="utf-8")
-    for marker in ("/*DATA*/[]", "/*GOV*/{}", "/*SITZE*/{}"):
+    for marker in ("/*DATA*/[]", "/*INSTS*/[]", "/*GOV*/{}", "/*SITZE*/{}"):
         if template.count(marker) != 1:
             print("Platzhalter %s im Template nicht genau einmal vorhanden." % marker, file=sys.stderr)
             return 1
     sitze_bund = {"stand": sitze["stand"], "bund": sitze["bund"]}
-    out = template.replace("/*DATA*/[]", embed(rows)).replace("/*GOV*/{}", embed(gov))
+    out = template.replace("/*DATA*/[]", embed(rows)).replace("/*INSTS*/[]", embed(insts))
+    out = out.replace("/*GOV*/{}", embed(gov))
     out = out.replace("/*SITZE*/{}", embed(sitze_bund))
     out = out.replace("/*COMMON_CSS*/", (ROOT / "src" / "common.css").read_text(encoding="utf-8").rstrip("\n"))
     out = out.replace("/*COMMON_JS*/", (ROOT / "src" / "common.js").read_text(encoding="utf-8").rstrip("\n"))
