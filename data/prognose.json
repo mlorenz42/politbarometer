@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-02",
+  "stand": "2026-12-03",
   "fenster_tage": 730,
   "schwelle": 45.0,
   "laender": [
@@ -193,15 +193,15 @@
     {
       "slug": "berlin",
       "name": "Berlin",
-      "stand": "2026-10-08",
-      "afd_aktuell": 17.0,
-      "afd_trend_jahr": 3.23,
+      "stand": "2026-12-02",
+      "afd_aktuell": 18.0,
+      "afd_trend_jahr": 3.12,
       "fuehrend": "lin",
       "fuehrend_label": "LINKE",
       "fuehrend_aktuell": 22.2,
       "bereits_fuehrend": false,
       "stark_datum": null,
-      "mehrheit_datum": "2035-01",
+      "mehrheit_datum": "2035-05",
       "naechste_wahl": "Herbst 2031",
       "naechste_wahl_exakt": false,
       "naechste_wahl_monat": "2031-10",
