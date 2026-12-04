@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-03",
+  "stand": "2026-12-04",
   "fenster_tage": 730,
   "schwelle": 45.0,
   "laender": [
@@ -227,14 +227,14 @@
     {
       "slug": "schleswig-holstein",
       "name": "Schleswig-Holstein",
-      "stand": "2026-07-14",
-      "afd_aktuell": 18.0,
-      "afd_trend_jahr": 2.24,
+      "stand": "2026-12-03",
+      "afd_aktuell": 16.0,
+      "afd_trend_jahr": 2.25,
       "fuehrend": "cdu",
       "fuehrend_label": "CDU/CSU",
-      "fuehrend_aktuell": 35.4,
+      "fuehrend_aktuell": 34.4,
       "bereits_fuehrend": false,
-      "stark_datum": "2039-07",
+      "stark_datum": "2037-11",
       "mehrheit_datum": "2039-05",
       "naechste_wahl": "18. April 2027",
       "naechste_wahl_exakt": true,
