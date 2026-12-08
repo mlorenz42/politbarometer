@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07",
+ "stand": "2026-12-08",
  "bund": {
   "quelle": "https://de.wikipedia.org/wiki/Deutscher_Bundestag",
   "gesamt": 630,
@@ -282,11 +282,11 @@
    "quelle": "https://de.wikipedia.org/wiki/Landtag_von_Sachsen-Anhalt",
    "gesamt": 83,
    "regierung": {
-    "cab": "Kabinett Schulze",
-    "sitze": 23,
-    "parteien": ["cdu", "spd", "fdp"]
+    "cab": "Kabinett Siegmund",
+    "sitze": 39,
+    "parteien": ["afd"]
    },
-   "reihenfolge": ["lin", "spd", "bsw", "gru", "cdu", "afd"],
+   "reihenfolge": ["lin", "spd", "bsw", "afd", "cdu", "gru"],
    "sitze": {
     "lin": 8,
     "spd": 8,
