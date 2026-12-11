@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-10",
+  "stand": "2026-12-11",
   "fenster_tage": 730,
   "schwelle": 45.0,
   "laender": [
@@ -21,6 +21,23 @@
       "vor_naechster_wahl": true
     },
     {
+      "slug": "brandenburg",
+      "name": "Brandenburg",
+      "stand": "2026-12-09",
+      "afd_aktuell": 38.0,
+      "afd_trend_jahr": 5.12,
+      "fuehrend": "afd",
+      "fuehrend_label": "AfD",
+      "fuehrend_aktuell": 36.6,
+      "bereits_fuehrend": true,
+      "stark_datum": null,
+      "mehrheit_datum": "2028-01",
+      "naechste_wahl": "Herbst 2029",
+      "naechste_wahl_exakt": false,
+      "naechste_wahl_monat": "2029-10",
+      "vor_naechster_wahl": true
+    },
+    {
       "slug": "thueringen",
       "name": "Thüringen",
       "stand": "2026-12-04",
@@ -32,23 +49,6 @@
       "bereits_fuehrend": true,
       "stark_datum": null,
       "mehrheit_datum": "2028-01",
-      "naechste_wahl": "Herbst 2029",
-      "naechste_wahl_exakt": false,
-      "naechste_wahl_monat": "2029-10",
-      "vor_naechster_wahl": true
-    },
-    {
-      "slug": "brandenburg",
-      "name": "Brandenburg",
-      "stand": "2026-12-09",
-      "afd_aktuell": 38.0,
-      "afd_trend_jahr": 4.86,
-      "fuehrend": "afd",
-      "fuehrend_label": "AfD",
-      "fuehrend_aktuell": 36.6,
-      "bereits_fuehrend": true,
-      "stark_datum": null,
-      "mehrheit_datum": "2028-02",
       "naechste_wahl": "Herbst 2029",
       "naechste_wahl_exakt": false,
       "naechste_wahl_monat": "2029-10",
