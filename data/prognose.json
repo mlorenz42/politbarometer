@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-11",
+  "stand": "2026-12-12",
   "fenster_tage": 730,
   "schwelle": 45.0,
   "laender": [
@@ -42,13 +42,13 @@
       "name": "Thüringen",
       "stand": "2026-12-04",
       "afd_aktuell": 41.0,
-      "afd_trend_jahr": 3.4,
+      "afd_trend_jahr": 3.29,
       "fuehrend": "afd",
       "fuehrend_label": "AfD",
       "fuehrend_aktuell": 39.6,
       "bereits_fuehrend": true,
       "stark_datum": null,
-      "mehrheit_datum": "2028-01",
+      "mehrheit_datum": "2028-02",
       "naechste_wahl": "Herbst 2029",
       "naechste_wahl_exakt": false,
       "naechste_wahl_monat": "2029-10",
