@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-12",
+  "stand": "2026-12-13",
   "fenster_tage": 730,
   "schwelle": 45.0,
   "laender": [
@@ -110,34 +110,17 @@
       "name": "Nordrhein-Westfalen",
       "stand": "2026-10-16",
       "afd_aktuell": 21.0,
-      "afd_trend_jahr": 4.25,
+      "afd_trend_jahr": 4.57,
       "fuehrend": "cdu",
       "fuehrend_label": "CDU/CSU",
       "fuehrend_aktuell": 30.6,
       "bereits_fuehrend": false,
-      "stark_datum": "2027-07",
-      "mehrheit_datum": "2032-08",
+      "stark_datum": "2027-06",
+      "mehrheit_datum": "2032-03",
       "naechste_wahl": "25. April 2027",
       "naechste_wahl_exakt": true,
       "naechste_wahl_monat": "2027-04",
       "vor_naechster_wahl": false
-    },
-    {
-      "slug": "rheinland-pfalz",
-      "name": "Rheinland-Pfalz",
-      "stand": "2026-08-20",
-      "afd_aktuell": 24.0,
-      "afd_trend_jahr": 3.46,
-      "fuehrend": "cdu",
-      "fuehrend_label": "CDU/CSU",
-      "fuehrend_aktuell": 28.4,
-      "bereits_fuehrend": false,
-      "stark_datum": "2027-10",
-      "mehrheit_datum": "2033-05",
-      "naechste_wahl": "Frühjahr 2031",
-      "naechste_wahl_exakt": false,
-      "naechste_wahl_monat": "2031-04",
-      "vor_naechster_wahl": true
     },
     {
       "slug": "niedersachsen",
@@ -155,6 +138,23 @@
       "naechste_wahl_exakt": true,
       "naechste_wahl_monat": "2027-09",
       "vor_naechster_wahl": false
+    },
+    {
+      "slug": "rheinland-pfalz",
+      "name": "Rheinland-Pfalz",
+      "stand": "2026-08-20",
+      "afd_aktuell": 24.0,
+      "afd_trend_jahr": 2.25,
+      "fuehrend": "cdu",
+      "fuehrend_label": "CDU/CSU",
+      "fuehrend_aktuell": 28.4,
+      "bereits_fuehrend": false,
+      "stark_datum": "2029-05",
+      "mehrheit_datum": "2037-04",
+      "naechste_wahl": "Frühjahr 2031",
+      "naechste_wahl_exakt": false,
+      "naechste_wahl_monat": "2031-04",
+      "vor_naechster_wahl": true
     },
     {
       "slug": "bayern",
@@ -208,23 +208,6 @@
       "vor_naechster_wahl": false
     },
     {
-      "slug": "baden-wuerttemberg",
-      "name": "Baden-Württemberg",
-      "stand": "2026-10-15",
-      "afd_aktuell": 23.0,
-      "afd_trend_jahr": 2.6,
-      "fuehrend": "gru",
-      "fuehrend_label": "GRÜNE",
-      "fuehrend_aktuell": 27.8,
-      "bereits_fuehrend": false,
-      "stark_datum": null,
-      "mehrheit_datum": "2035-09",
-      "naechste_wahl": "Frühjahr 2031",
-      "naechste_wahl_exakt": false,
-      "naechste_wahl_monat": "2031-04",
-      "vor_naechster_wahl": false
-    },
-    {
       "slug": "schleswig-holstein",
       "name": "Schleswig-Holstein",
       "stand": "2026-12-03",
@@ -239,6 +222,23 @@
       "naechste_wahl": "18. April 2027",
       "naechste_wahl_exakt": true,
       "naechste_wahl_monat": "2027-04",
+      "vor_naechster_wahl": false
+    },
+    {
+      "slug": "baden-wuerttemberg",
+      "name": "Baden-Württemberg",
+      "stand": "2026-10-15",
+      "afd_aktuell": 23.0,
+      "afd_trend_jahr": 1.97,
+      "fuehrend": "gru",
+      "fuehrend_label": "GRÜNE",
+      "fuehrend_aktuell": 27.8,
+      "bereits_fuehrend": false,
+      "stark_datum": null,
+      "mehrheit_datum": "2038-09",
+      "naechste_wahl": "Frühjahr 2031",
+      "naechste_wahl_exakt": false,
+      "naechste_wahl_monat": "2031-04",
       "vor_naechster_wahl": false
     },
     {
