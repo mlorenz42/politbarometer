@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28",
+  "stand": "2026-12-29",
   "fenster_tage": 730,
   "schwelle": 45.0,
   "laender": [
@@ -14,11 +14,11 @@
       "fuehrend_aktuell": 42.8,
       "bereits_fuehrend": true,
       "stark_datum": null,
-      "mehrheit_datum": "2026-12",
+      "mehrheit_datum": null,
       "naechste_wahl": "Herbst 2031",
       "naechste_wahl_exakt": false,
       "naechste_wahl_monat": "2031-10",
-      "vor_naechster_wahl": true
+      "vor_naechster_wahl": null
     },
     {
       "slug": "brandenburg",
