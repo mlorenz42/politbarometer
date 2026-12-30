@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-29",
+  "stand": "2026-12-30",
   "fenster_tage": 730,
   "schwelle": 45.0,
   "laender": [
@@ -108,15 +108,15 @@
     {
       "slug": "nrw",
       "name": "Nordrhein-Westfalen",
-      "stand": "2026-10-16",
-      "afd_aktuell": 21.0,
-      "afd_trend_jahr": 4.57,
+      "stand": "2026-11-15",
+      "afd_aktuell": 18.0,
+      "afd_trend_jahr": 3.84,
       "fuehrend": "cdu",
       "fuehrend_label": "CDU/CSU",
-      "fuehrend_aktuell": 30.6,
+      "fuehrend_aktuell": 30.2,
       "bereits_fuehrend": false,
-      "stark_datum": "2027-06",
-      "mehrheit_datum": "2032-03",
+      "stark_datum": "2027-08",
+      "mehrheit_datum": "2033-05",
       "naechste_wahl": "25. April 2027",
       "naechste_wahl_exakt": true,
       "naechste_wahl_monat": "2027-04",

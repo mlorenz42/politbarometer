@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-29",
+ "stand": "2026-12-30",
  "bund": {
   "quelle": "https://de.wikipedia.org/wiki/Deutscher_Bundestag",
   "gesamt": 630,
@@ -47,15 +47,18 @@
     "sitze": 122,
     "parteien": ["cdu", "fw"]
    },
-   "reihenfolge": ["spd", "gru", "fw", "cdu", "afd"],
+   "reihenfolge": ["spd", "gru", "fw", "cdu", "afd", "x-unabh"],
    "sitze": {
     "spd": 17,
-    "gru": 32,
+    "gru": 31,
     "cdu": 85,
     "fw": 37,
-    "afd": 32
+    "afd": 32,
+    "x-unabh": 1
    },
-   "parteien": {}
+   "parteien": {
+    "x-unabh": "Unabh."
+   }
   },
   "berlin": {
    "quelle": "https://de.wikipedia.org/wiki/Abgeordnetenhaus_von_Berlin",
