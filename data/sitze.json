@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-30",
+ "stand": "2026-12-31",
  "bund": {
   "quelle": "https://de.wikipedia.org/wiki/Deutscher_Bundestag",
   "gesamt": 630,
@@ -115,10 +115,10 @@
     "spd": 28,
     "gru": 11,
     "fdp": 5,
-    "cdu": 24,
+    "cdu": 23,
     "x-bbb": 3,
     "x-biw": 6,
-    "x-sonst": 1
+    "x-sonst": 2
    },
    "parteien": {
     "x-bbb": "BBB",
