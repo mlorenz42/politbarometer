@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31",
+ "stand": "2027-01-01",
  "bund": {
   "quelle": "https://de.wikipedia.org/wiki/Deutscher_Bundestag",
   "gesamt": 630,
@@ -264,7 +264,7 @@
    "gesamt": 120,
    "regierung": {
     "cab": "Kabinett Kretschmer III",
-    "sitze": 51,
+    "sitze": 50,
     "parteien": ["cdu", "spd"]
    },
    "reihenfolge": ["lin", "bsw", "spd", "gru", "x-sonst", "cdu", "afd"],
@@ -273,8 +273,8 @@
     "bsw": 14,
     "spd": 10,
     "gru": 7,
-    "x-sonst": 2,
-    "cdu": 41,
+    "x-sonst": 3,
+    "cdu": 40,
     "afd": 40
    },
    "parteien": {
